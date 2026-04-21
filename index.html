@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>site INDEX ALETHEIA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="main-header">
+          <h1>L'Index Aletheia
+          </h1>
+          <p>Plateforme de recherche philosophique
+          </p>
+        <input type="checkbox" id="check">
+
+            <label for="check" class="toggle">
+                 <span class="top_line common"></span>
+                 <span class="middle_line common"></span>
+                 <span class="bottom_line common"></span>
+                 </label>
+
+        <div class="slide">
+              <h2>Menu</h2>
+                 <ul>
+                     <li><a href="#atrium"><i class="fas fa-search"></i> Rechercher</a></li>
+                     <li><a href="#codex"><i class="far fa-folder"></i> Résultats</a></li>
+                     <li><a href="#cabinet"><i class="far fa-address-book"></i> Cabinet</a></li>
+                 </ul>
+        </div>
+    </header>
+
+    <section class="container">
+        <div class="Rechercher">
+            <p>Rechercher une citation ou un auteur
+            </p>
+            <input id="recherche" placeholder="Entrez un mot-cle...">
+            <button id="actualiser">
+                Actualiser <img src="Actualiser.png" alt="">
+            </button>
+           
+            <P class="Recherches restantes">Recherches restantes: 30/30
+            </P>  
+            <p class="Performance">Performance optimisée
+            </p>      
+        </div>
+    </section>
+    <section class="container">
+        <div class="Résultats">
+            <p>Résultats de la recherche
+            </p>
+            <div class="resultat-item">
+                <h3>Résultat 1</h3>
+                <p>Citation ou extrait de texte...</p>
+                <p>Auteur: Nom de l'auteur</p>
+            </div>
+            <div class="resultat-item">
+                <h3>Résultat 2</h3>
+                <p>Citation ou extrait de texte...</p>
+                <p>Auteur: Nom de l'auteur</p>
+            </div>
+             <div class="resultat-item">
+                <h3>Résultat 3</h3>
+                <p>Citation ou extrait de texte...</p>
+                <p>Auteur: Nom de l'auteur</p>
+            </div>
+            <div class="resultat-item">
+                <h3>Résultat 4</h3>
+                <p>Citation ou extrait de texte...</p>
+                <p>Auteur: Nom de l'auteur</p>
+            </div>
+             <div class="resultat-item">
+                <h3>Résultat 5</h3>
+                <p>Citation ou extrait de texte...</p>
+                <p>Auteur: Nom de l'auteur</p>
+            </div>
+            <div class="resultat-item">
+                <h3>Résultat 6</h3>
+                <p>Citation ou extrait de texte...</p>
+                <p>Auteur: Nom de l'auteur</p>
+            </div>
+        </div>
+    </section>
+    <section id="cabinet" class="section-container">
+            <h2 class="section-title">Mon Cabinet d'Étude</h2>
+            <div id="favorites-list" class="grid-layout">
+                <p class="empty-msg">Votre bibliothèque est vide pour le moment.</p>
+            </div>
+    </section>
+    <script src="script.js"></script>
+
+</body>
+</html>

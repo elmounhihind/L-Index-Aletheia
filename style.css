@@ -1,0 +1,287 @@
+/* 1. VARIABLES (Design System) */
+:root {
+    --primary-blue: #744806;
+    --light-blue: #aa894c;
+    --bg-gradient: linear-gradient(180deg, #75440c 0%, #aa752f 70%, #ccb652 100%);
+    --card-bg: rgba(189, 96, 10, 0.2); /* Effet verre comme sur l'image */
+    --card-inner: #e9c6a0;
+    --text-white: #251605;
+    --text-dark: #854e29;
+    --radius: 25px;
+    --font-serif: 'Georgia', serif;
+}
+
+/* 2. RESET & BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background:url(OIP.jpg)center/cover no-repeat;
+    display: flex;;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex; 
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+/* إخفاء الـ Checkbox */
+input#check {
+    display: none;
+}
+
+/* القائمة الجانبية */
+.slide {
+    height: 100%;
+    width: 200px; /* زدت شوية في العرض */
+    position: fixed; /* أحسن من absolute باش تبقى باينة مع الـ scroll */
+    background-color: #b68462;
+    transition: 0.5s ease;
+    transform: translateX(-200px); /* تصحيح الكلمة */
+    z-index: 10;
+    padding-top: 60px;
+}
+
+/* العنوان وسط الـ Menu */
+.slide h2 {
+    color: #fff;
+    text-align: center;
+    padding: 10px 0;
+    text-transform: uppercase;
+}
+
+.slide ul li a {
+    color: #fdfaf6;
+    font-weight: 500;
+    padding: 15px 20px;
+    display: block;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.slide ul li:hover a {
+    background-color: #744806;
+    color: #fff;
+}
+
+/* الزر (Burger) */
+.toggle {
+    position: fixed;
+    width: 35px;
+    height: 35px;
+    top: 20px;
+    left: 15px;
+    z-index: 20;
+    cursor: pointer;
+    background-color: aliceblue;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.toggle .common {
+    position: absolute;
+    height: 3px;
+    width: 20px;
+    background-color: #744806;
+    border-radius: 50px;
+    transition: 0.3s ease;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.toggle .top_line { top: 30%; }
+.toggle .middle_line { top: 50%; }
+.toggle .bottom_line { top: 70%; }
+
+/* التفاعل ملي نكليكيوا (The Logic) */
+
+/* تحريك المنيو */
+input#check:checked ~ .slide {
+    transform: translateX(0);
+    box-shadow: 5px 0 15px rgba(37, 22, 5, 0.3);
+}
+
+/* تحويل البرغر لعلامة X */
+input#check:checked ~ .toggle .top_line {
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+input#check:checked ~ .toggle .bottom_line {
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+input#check:checked ~ .toggle .middle_line {
+    opacity: 0;
+}
+/* 3. HEADER */
+.main-header {
+    text-align: center;
+    color: var(--text-white);
+    margin-bottom: 30px;
+}
+
+.main-header h1 {
+    font-family: var(--font-serif);
+    font-size: 2.5rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+/* 4. SECTION RECHERCHE (Container) */
+.container {
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 40px;
+}
+
+.Rechercher {
+    background: var(--card-bg);
+    border: 1px solid rgba(14, 9, 9, 0.3);
+    border-radius: var(--radius);
+    padding: 25px;
+    text-align: center;
+    color: var(--text-white);
+}
+
+.Rechercher p {
+    margin-bottom: 15px;
+}
+
+/* Style du bouton qui ressemble à un Input */
+#recherche {
+    width: 100%;
+    padding: 12px 20px;
+    border-radius: 30px;
+    border: none;
+    background: var(--light-blue);
+    color: #555;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+#recherche img {
+    width: 20px;
+}
+
+/* Bouton Actualiser */
+#actualiser {
+    background: var(--primary-blue);
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 20px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s;
+}
+
+#actualiser:hover {
+    background: #14364d;
+}
+
+#actualiser img {
+    width: 18px;
+}
+
+/* Infos du bas */
+.Recherches.restantes, .Performance {
+    font-size: 0.8rem;
+    margin-top: 15px;
+    display: inline-block;
+    width: 45%;
+    opacity: 0.8;
+}
+
+/* 5. RÉSULTATS (Grille de cartes) */
+.Résultats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 colonnes comme sur l'image */
+    gap: 20px;
+    width: 100%;
+    max-width: 600px;
+}
+
+.Résultats > p { /* Titre Résultats de recherche */
+    grid-column: span 2;
+    color: var(--text-white);
+    text-align: center;
+    margin-bottom: 10px;
+    display: none; /* Optionnel : cacher si tu veux le look exact de l'image */
+}
+
+.resultat-item {
+    background: var(--card-inner);
+    border: 1px solid var(--primary-blue);
+    border-radius: 20px;
+    padding: 20px;
+    min-height: 150px;
+    position: relative;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Icône de citation en haut à gauche */
+.resultat-item::before {
+    content: "“";
+    font-family: serif;
+    font-size: 3rem;
+    color: var(--primary-blue);
+    position: absolute;
+    top: -5px;
+    left: 10px;
+}
+
+.resultat-item h3 {
+    display: none; /* Cacher le titre "Résultat 1" pour le look épuré */
+}
+
+.resultat-item p {
+    font-size: 0.9rem;
+    color: var(--primary-blue);
+    margin-top: 25px;
+    line-height: 1.4;
+}
+
+.resultat-item p:last-child { /* Auteur */
+    margin-top: 10px;
+    font-weight: bold;
+    font-style: italic;
+    border-top: 1px solid var(--primary-blue);
+    padding-top: 5px;
+}
+
+/* 6. CABINET D'ÉTUDE (Favoris) */
+#cabinet {
+    margin-top: 50px;
+    color: var(--text-white);
+    text-align: center;
+}
+
+.section-title {
+    font-family: var(--font-serif);
+    margin-bottom: 20px;
+}
+
+/* Responsive pour Mobile */
+@media (max-width: 480px) {
+    .Résultats {
+        grid-template-columns: 1fr; /* 1 seule colonne sur petit téléphone */
+    }
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
