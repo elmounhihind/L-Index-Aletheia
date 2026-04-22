@@ -1,73 +1,68 @@
-// 1. الإعدادات الأساسية
-const apiURL = "https://type.fit/api/quotes"; 
 
-// اختيار العناصر من الـ HTML
+const apiURL = "https://corsproxy.io/?https://zenquotes.io/api/quotes"; 
+
 const btnActualiser = document.getElementById('actualiser');
+const inputRecherche = document.getElementById('recherche');
 const recherchesRestantesText = document.querySelector('.Recherches.restantes');
 const allCards = document.querySelectorAll('.resultat-item');
 
 let compteurRecherches = 30;
 
-// 2. دالة تحديث واجهة المستخدم (توزع الاقتباسات على جميع البطاقات)
 function updateUI(quotesArray) {
-    allCards.forEach((card) => {
-        // اختيار اقتباس عشوائي لكل بطاقة من القائمة المستلمة
-        const randomIndex = Math.floor(Math.random() * quotesArray.length);
-        const quote = quotesArray[randomIndex];
+    allCards.forEach((card, index) => {
+        
+        const quote = quotesArray[index % quotesArray.length];
 
-        // تنظيف "Auteur" لأنه أحياناً يأتي بصيغة "type.fit" إضافية
-        let authorName = quote.author ? quote.author.replace(', type.fit', '') : "Inconnu";
+        const text = quote.q;
+        const author = quote.a;
 
         card.innerHTML = `
-            <h3>Découverte</h3>
-            <p>"${quote.text}"</p>
-            <p><strong>Auteur:</strong> ${authorName}</p>
+            <p>"${text}"</p>
+            <p><strong>Auteur:</strong> ${author}</p>
         `;
-        
-        // إعادة تشغيل الأنميشن
+
         card.style.animation = 'none';
-        card.offsetHeight; // Trigger reflow
+        card.offsetHeight; 
         card.style.animation = "fadeIn 0.5s ease forwards";
     });
 }
 
-// 3. دالة جلب البيانات من الـ API
 async function fetchPhilosophie() {
     if (compteurRecherches <= 0) {
-        alert("لقد نفدت محاولات البحث لهذا اليوم!");
+        alert("المحاولات تقاضاو!");
         return;
     }
 
-    // حالة التحميل
     btnActualiser.textContent = "Chargement...";
     btnActualiser.disabled = true;
 
     try {
         const response = await fetch(apiURL);
-        if (!response.ok) throw new Error("Problème de connexion");
+        if (!response.ok) throw new Error("Connection failed");
         
         const data = await response.json();
         
-        // تحديث كل البطاقات ببيانات الـ API
         updateUI(data);
 
-        // تحديث العداد
         compteurRecherches--;
-        if (recherchesRestantesText) {
-            recherchesRestantesText.textContent = `Recherches restantes: ${compteurRecherches}/30`;
-        }
+        recherchesRestantesText.textContent = `Recherches restantes: ${compteurRecherches}/30`;
 
     } catch (error) {
         console.error("Erreur:", error);
-        alert("Impossible de récupérer les citations.");
+        allCards[0].innerHTML = "<p>Impossible de charger les citations pour le moment.</p>";
     } finally {
-        btnActualiser.textContent = "Actualiser";
+        btnActualiser.innerHTML = `Actualiser <img src="Actualiser.png" alt="">`;
         btnActualiser.disabled = false;
     }
 }
 
-// 4. ربط الأحداث
 btnActualiser.addEventListener('click', fetchPhilosophie);
-
-// تحميل البيانات عند فتح الصفحة
 window.addEventListener('DOMContentLoaded', fetchPhilosophie);
+
+inputRecherche.addEventListener('input', (e) => {
+    const searchWord = e.target.value.toLowerCase();
+    allCards.forEach(card => {
+        const content = card.textContent.toLowerCase();
+        card.style.display = content.includes(searchWord) ? "block" : "none";
+    });
+});

@@ -1,17 +1,15 @@
-/* 1. VARIABLES (Design System) */
 :root {
     --primary-blue: #744806;
     --light-blue: #aa894c;
     --bg-gradient: linear-gradient(180deg, #75440c 0%, #aa752f 70%, #ccb652 100%);
     --card-bg: rgba(189, 96, 10, 0.2); /* Effet verre comme sur l'image */
     --card-inner: #e9c6a0;
-    --text-white: #251605;
+    --text-white: #442b0f;
     --text-dark: #854e29;
     --radius: 25px;
     --font-serif: 'Georgia', serif;
 }
 
-/* 2. RESET & BASE */
 * {
     margin: 0;
     padding: 0;
@@ -20,8 +18,8 @@
 
 body {
     font-family: 'Arial', sans-serif;
-    background:url(OIP.jpg)center/cover no-repeat;
-    display: flex;;
+    background: linear-gradient(rgba(209, 127, 5, 0.7), rgba(223, 192, 156, 0.397)),url("Gemini.png");
+    
     background-attachment: fixed;
     min-height: 100vh;
     display: flex; 
@@ -31,24 +29,22 @@ body {
     text-align: center;
     padding: 20px;
 }
-/* إخفاء الـ Checkbox */
+
 input#check {
     display: none;
 }
 
-/* القائمة الجانبية */
 .slide {
     height: 100%;
-    width: 200px; /* زدت شوية في العرض */
-    position: fixed; /* أحسن من absolute باش تبقى باينة مع الـ scroll */
+    width: 200px; 
+    position: fixed;
     background-color: #b68462;
     transition: 0.5s ease;
-    transform: translateX(-200px); /* تصحيح الكلمة */
+    transform: translateX(-200px); 
     z-index: 10;
     padding-top: 60px;
 }
 
-/* العنوان وسط الـ Menu */
 .slide h2 {
     color: #fff;
     text-align: center;
@@ -99,15 +95,12 @@ input#check {
 .toggle .middle_line { top: 50%; }
 .toggle .bottom_line { top: 70%; }
 
-/* التفاعل ملي نكليكيوا (The Logic) */
 
-/* تحريك المنيو */
 input#check:checked ~ .slide {
     transform: translateX(0);
     box-shadow: 5px 0 15px rgba(37, 22, 5, 0.3);
 }
 
-/* تحويل البرغر لعلامة X */
 input#check:checked ~ .toggle .top_line {
     top: 50%;
     transform: translate(-50%, -50%) rotate(45deg);
@@ -121,7 +114,6 @@ input#check:checked ~ .toggle .bottom_line {
 input#check:checked ~ .toggle .middle_line {
     opacity: 0;
 }
-/* 3. HEADER */
 .main-header {
     text-align: center;
     color: var(--text-white);
@@ -131,12 +123,13 @@ input#check:checked ~ .toggle .middle_line {
 .main-header h1 {
     font-family: var(--font-serif);
     font-size: 2.5rem;
+    text-shadow:3px 3px 4px #f8d6a2;
     letter-spacing: 3px;
     text-transform: uppercase;
     margin-bottom: 10px;
 }
 
-/* 4. SECTION RECHERCHE (Container) */
+
 .container {
     width: 100%;
     max-width: 600px;
@@ -156,7 +149,6 @@ input#check:checked ~ .toggle .middle_line {
     margin-bottom: 15px;
 }
 
-/* Style du bouton qui ressemble à un Input */
 #recherche {
     width: 100%;
     padding: 12px 20px;
@@ -196,8 +188,6 @@ input#check:checked ~ .toggle .middle_line {
 #actualiser img {
     width: 18px;
 }
-
-/* Infos du bas */
 .Recherches.restantes, .Performance {
     font-size: 0.8rem;
     margin-top: 15px;
@@ -206,21 +196,20 @@ input#check:checked ~ .toggle .middle_line {
     opacity: 0.8;
 }
 
-/* 5. RÉSULTATS (Grille de cartes) */
 .Résultats {
     display: grid;
-    grid-template-columns: repeat(2, 1fr); /* 2 colonnes comme sur l'image */
+    grid-template-columns: repeat(2, 1fr); 
     gap: 20px;
     width: 100%;
     max-width: 600px;
 }
 
-.Résultats > p { /* Titre Résultats de recherche */
+.Résultats > p { 
     grid-column: span 2;
     color: var(--text-white);
     text-align: center;
     margin-bottom: 10px;
-    display: none; /* Optionnel : cacher si tu veux le look exact de l'image */
+    display: none; 
 }
 
 .resultat-item {
@@ -233,7 +222,6 @@ input#check:checked ~ .toggle .middle_line {
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
-/* Icône de citation en haut à gauche */
 .resultat-item::before {
     content: "“";
     font-family: serif;
@@ -245,7 +233,7 @@ input#check:checked ~ .toggle .middle_line {
 }
 
 .resultat-item h3 {
-    display: none; /* Cacher le titre "Résultat 1" pour le look épuré */
+    display: none;
 }
 
 .resultat-item p {
@@ -255,7 +243,7 @@ input#check:checked ~ .toggle .middle_line {
     line-height: 1.4;
 }
 
-.resultat-item p:last-child { /* Auteur */
+.resultat-item p:last-child { 
     margin-top: 10px;
     font-weight: bold;
     font-style: italic;
@@ -263,7 +251,6 @@ input#check:checked ~ .toggle .middle_line {
     padding-top: 5px;
 }
 
-/* 6. CABINET D'ÉTUDE (Favoris) */
 #cabinet {
     margin-top: 50px;
     color: var(--text-white);
@@ -275,10 +262,10 @@ input#check:checked ~ .toggle .middle_line {
     margin-bottom: 20px;
 }
 
-/* Responsive pour Mobile */
+
 @media (max-width: 480px) {
     .Résultats {
-        grid-template-columns: 1fr; /* 1 seule colonne sur petit téléphone */
+        grid-template-columns: 1fr;
     }
 }
 @keyframes fadeIn {
